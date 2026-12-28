@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="order_summary_report"
+              pageWidth="842" pageHeight="595" orientation="Landscape"
+              columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20"
+              whenNoDataType="AllSectionsNoDetail">
+
+    <parameter name="REPORT_TITLE" class="java.lang.String"/>
+    <parameter name="DATE_RANGE" class="java.lang.String"/>
+    <parameter name="GENERATED_AT" class="java.lang.String"/>
+    <parameter name="GRAND_TOTAL_ORDERS" class="java.lang.Integer"/>
+    <parameter name="GRAND_TOTAL_ITEMS" class="java.lang.Integer"/>
+    <parameter name="GRAND_TOTAL_REVENUE" class="java.math.BigDecimal"/>
+
+    <field name="orderNumber" class="java.lang.String"/>
+    <field name="orderDate" class="java.lang.String"/>
+    <field name="customerName" class="java.lang.String"/>
+    <field name="status" class="java.lang.String"/>
+    <field name="paymentStatus" class="java.lang.String"/>
+    <field name="totalItems" class="java.lang.Integer"/>
+    <field name="totalAmount" class="java.math.BigDecimal"/>
+
+    <title>
+        <band height="76">
+            <rectangle>
+                <reportElement x="0" y="0" width="802" height="66" backcolor="#1B5E3B" mode="Opaque"/>
+                <graphicElement><pen lineWidth="0"/></graphicElement>
+            </rectangle>
+            <staticText>
+                <reportElement x="14" y="10" width="320" height="24" forecolor="#FFFFFF"/>
+                <textElement><font size="16" isBold="true" pdfFontName="Helvetica-Bold"/></textElement>
+                <text><![CDATA[AquaBloom Detox Water Shop]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="14" y="34" width="280" height="14" forecolor="#E9D85A"/>
+                <textElement><font size="9" pdfFontName="Helvetica"/></textElement>
+                <text><![CDATA[Drink Healthy, Live Better. (Excludes Cancelled Orders)]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="500" y="10" width="288" height="20" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Right"><font size="12" isBold="true" pdfFontName="Helvetica-Bold"/></textElement>
+                <textFieldExpression><![CDATA[$P{REPORT_TITLE}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="500" y="32" width="288" height="14" forecolor="#F8F7EF"/>
+                <textElement textAlignment="Right"><font size="9" pdfFontName="Helvetica"/></textElement>
+                <textFieldExpression><![CDATA[$P{DATE_RANGE}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="500" y="47" width="288" height="14" forecolor="#78B96D"/>
+                <textElement textAlignment="Right"><font size="8" pdfFontName="Helvetica"/></textElement>
+                <textFieldExpression><![CDATA["Generated: " + $P{GENERATED_AT}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="28">
+            <rectangle>
+                <reportElement x="0" y="0" width="802" height="26" backcolor="#F8F7EF" mode="Opaque"/>
+                <graphicElement><pen lineWidth="0.5" lineColor="#1B5E3B"/></graphicElement>
+            </rectangle>
+            <staticText>
+                <reportElement x="8" y="5" width="135" height="16" forecolor="#183B2B"/>
+                <textElement><font size="9" isBold="true" pdfFontName="Helvetica-Bold"/></textElement>
+                <text><![CDATA[Order Number]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="148" y="5" width="115" height="16" forecolor="#183B2B"/>
+                <textElement><font size="9" isBold="true" pdfFontName="Helvetica-Bold"/></textElement>
+                <text><![CDATA[Order Date]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="268" y="5" width="150" height="16" forecolor="#183B2B"/>
+                <textElement><font size="9" isBold="true" pdfFontName="Helvetica-Bold"/></textElement>
+                <text><![CDATA[Customer]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="422" y="5" width="115" height="16" forecolor="#183B2B"/>
+                <textElement><font size="9" isBold="true" pdfFontName="Helvetica-Bold"/></textElement>
+                <text><![CDATA[Status]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="542" y="5" width="85" height="16" forecolor="#183B2B"/>
+                <textElement><font size="9" isBold="true" pdfFontName="Helvetica-Bold"/></textElement>
+                <text><![CDATA[Payment]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="632" y="5" width="65" height="16" forecolor="#183B2B"/>
+                <textElement textAlignment="Right"><font size="9" isBold="true" pdfFontName="Helvetica-Bold"/></textElement>
+                <text><![CDATA[Items]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="702" y="5" width="90" height="16" forecolor="#183B2B"/>
+                <textElement textAlignment="Right"><font size="9" isBold="true" pdfFontName="Helvetica-Bold"/></textElement>
+                <text><![CDATA[Amount ($)]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="24">
+            <line><reportElement x="0" y="23" width="802" height="1" forecolor="#E5E7EB"/></line>
+            <textField>
+                <reportElement x="8" y="4" width="135" height="16" forecolor="#1B5E3B"/>
+                <textElement><font size="9" isBold="true" pdfFontName="Helvetica-Bold"/></textElement>
+                <textFieldExpression><![CDATA[$F{orderNumber}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="148" y="4" width="115" height="16" forecolor="#183B2B"/>
+                <textElement><font size="8" pdfFontName="Helvetica"/></textElement>
+                <textFieldExpression><![CDATA[$F{orderDate}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="268" y="4" width="150" height="16" forecolor="#183B2B"/>
+                <textElement><font size="9" pdfFontName="Helvetica"/></textElement>
+                <textFieldExpression><![CDATA[$F{customerName}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="422" y="4" width="115" height="16" forecolor="#183B2B"/>
+                <textElement><font size="8" pdfFontName="Helvetica"/></textElement>
+                <textFieldExpression><![CDATA[$F{status}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="542" y="4" width="85" height="16" forecolor="#183B2B"/>
+                <textElement><font size="8" pdfFontName="Helvetica"/></textElement>
+                <textFieldExpression><![CDATA[$F{paymentStatus}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="632" y="4" width="65" height="16" forecolor="#183B2B"/>
+                <textElement textAlignment="Right"><font size="9" pdfFontName="Helvetica"/></textElement>
+                <textFieldExpression><![CDATA[$F{totalItems}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00">
+                <reportElement x="702" y="4" width="90" height="16" forecolor="#1B5E3B"/>
+                <textElement textAlignment="Right"><font size="9" isBold="true" pdfFontName="Helvetica-Bold"/></textElement>
+                <textFieldExpression><![CDATA[$F{totalAmount}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <summary>
+        <band height="40">
+            <rectangle>
+                <reportElement x="0" y="8" width="802" height="28" backcolor="#1B5E3B" mode="Opaque"/>
+                <graphicElement><pen lineWidth="0"/></graphicElement>
+            </rectangle>
+            <staticText>
+                <reportElement x="10" y="14" width="140" height="16" forecolor="#E9D85A"/>
+                <textElement><font size="10" isBold="true" pdfFontName="Helvetica-Bold"/></textElement>
+                <text><![CDATA[GRAND TOTAL]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="200" y="14" width="160" height="16" forecolor="#FFFFFF"/>
+                <textElement><font size="10" isBold="true" pdfFontName="Helvetica-Bold"/></textElement>
+                <textFieldExpression><![CDATA["Orders: " + $P{GRAND_TOTAL_ORDERS}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="615" y="14" width="82" height="16" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Right"><font size="10" isBold="true" pdfFontName="Helvetica-Bold"/></textElement>
+                <textFieldExpression><![CDATA[$P{GRAND_TOTAL_ITEMS}]]></textFieldExpression>
+            </textField>
+            <textField pattern="$#,##0.00">
+                <reportElement x="702" y="14" width="90" height="16" forecolor="#E9D85A"/>
+                <textElement textAlignment="Right"><font size="10" isBold="true" pdfFontName="Helvetica-Bold"/></textElement>
+                <textFieldExpression><![CDATA[$P{GRAND_TOTAL_REVENUE}]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+</jasperReport>

@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ab-primary: #1B5E3B;
+  --ab-secondary: #78B96D;
+  --ab-accent: #E9D85A;
+  --ab-bg: #F8F7EF;
+  --ab-surface: #FFFFFF;
+  --ab-surface-alt: #F8F7EF;
+  --ab-text: #183B2B;
+  --ab-text-muted: rgba(24, 59, 43, 0.72);
+  --ab-primary-text: #1B5E3B;
+  --ab-border: rgba(27, 94, 59, 0.14);
+}
+
+html,
+body {
+  background-color: var(--ab-bg);
+  color: var(--ab-text);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Global Theme & Mode Overrides across all pages */
+.bg-\[\#F8F7EF\] {
+  background-color: var(--ab-bg) !important;
+}
+
+.bg-\[\#1B5E3B\] {
+  background-color: var(--ab-primary) !important;
+}
+
+.hover\:bg-\[\#1B5E3B\]:hover {
+  background-color: var(--ab-primary) !important;
+}
+
+.bg-\[\#E9D85A\] {
+  background-color: var(--ab-accent) !important;
+}
+
+.text-\[\#E9D85A\] {
+  color: var(--ab-accent) !important;
+}
+
+.text-\[\#1B5E3B\] {
+  color: var(--ab-primary-text) !important;
+}
+
+.text-\[\#183B2B\] {
+  color: var(--ab-text) !important;
+}
+
+/* Hero gradient adapts to active theme primary */
+.ab-hero-gradient {
+  background: linear-gradient(135deg, var(--ab-primary) 0%, #0f291e 100%);
+}
+
+/* Dark & Night Mode Surface & Form Controls */
+html.mode-dark .bg-white,
+html.mode-night .bg-white {
+  background-color: var(--ab-surface) !important;
+  color: var(--ab-text);
+}
+
+html.mode-dark .bg-white\/95,
+html.mode-night .bg-white\/95 {
+  background-color: var(--ab-surface) !important;
+}
+
+html.mode-dark [class*="border-\[\#1B5E3B\]"],
+html.mode-night [class*="border-\[\#1B5E3B\]"] {
+  border-color: var(--ab-border) !important;
+}
+
+html.mode-dark [class*="text-\[\#183B2B\]\/"],
+html.mode-night [class*="text-\[\#183B2B\]\/"] {
+  color: var(--ab-text-muted) !important;
+}
+
+html.mode-dark input,
+html.mode-dark select,
+html.mode-dark textarea,
+html.mode-night input,
+html.mode-night select,
+html.mode-night textarea {
+  background-color: var(--ab-surface-alt) !important;
+  color: var(--ab-text) !important;
+  border-color: var(--ab-border) !important;
+}
+
+html.mode-dark tr:hover,
+html.mode-night tr:hover {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
